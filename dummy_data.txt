@@ -1,155 +1,86 @@
-1
-104
-CUST04
-12:15
-Dibayar
-1
-102
-CUST02
-08:30
-Selesai
-1
-106
-CUST06
-19:20
-Diproses
-1
-101
-CUST01
-12:45
-Dibayar
-1
-103
-CUST03
-16:10
-Selesai
-1
-105
-CUST05
-13:05
-Dibayar
-1
-107
-CUST07
-20:00
-Diproses
-2
-MN01
-Nasi Goreng Spesial
-Makanan
-25000
-2
-MN02
-Ayam Bakar Madu
-Makanan
-30000
-2
-MN03
-Mie Goreng Jawa
-Makanan
-22000
-2
-MN04
-Es Teh Manis
-Minuman
-6000
-2
-MN05
-Kopi Susu Gula Aren
-Minuman
-18000
-2
-MN06
-Kentang Goreng
-Snack
-15000
-3
-104
-MN01
-2
-Pedas sedang
-3
-104
-MN04
-2
-Kurangi gula
-3
-104
-MN06
-1
-Tambah saus keju
-3
-102
-MN03
-1
-Normal
-3
-102
-MN05
-2
-Less sugar
-3
-106
-MN01
-1
-Ekstra sambal
-3
-106
-MN02
-2
-Bumbu madu dipisah
-3
-106
-MN04
-3
-Es sedikit
-3
-101
-MN01
-3
-Tanpa acar
-3
-101
-MN04
-3
-Normal
-3
-103
-MN06
-2
-Bumbu balado
-3
-103
-MN05
-2
-Less ice
-3
-105
-MN01
-2
-Pedas
-3
-105
-MN02
-1
-Normal
-3
-105
-MN04
-2
-Kurangi gula
-3
-107
-MN02
-2
-Tambah sambal
-3
-107
-MN03
-1
-Tanpa sayur
-3
-107
-MN06
-1
--
+DUMMY DATA SISTEM PEMESANAN RESTORAN
+===================================
+
+Cara pakai
+----------
+Data ini dimasukkan manual ke program. Setiap selesai satu data, program kembali
+ke menu utama. Pilih lagi nomor menu yang sama untuk memasukkan baris berikutnya.
+Masukkan kolom-kolom di bawah sesuai urutan prompt program.
+
+MENU 1 - TAMBAH ORDER
+---------------------
+Urutan prompt: pilih menu 1 -> Nomor Order -> ID Pelanggan -> Waktu Pesan -> Status
+
+No | Nomor Order | ID Pelanggan | Waktu | Status
+1  | 104         | CUST04       | 12:15 | Dibayar
+1  | 102         | CUST02       | 08:30 | Selesai
+1  | 106         | CUST06       | 19:20 | Diproses
+1  | 101         | CUST01       | 12:45 | Dibayar
+1  | 103         | CUST03       | 16:10 | Selesai
+1  | 105         | CUST05       | 13:05 | Dibayar
+1  | 107         | CUST07       | 20:00 | Diproses
+
+Contoh input pertama:
+Pilih menu: 1
+Nomor Order: 104
+ID Pelanggan: CUST04
+Waktu Pesan: 12:15
+Status: Dibayar
+
+MENU 2 - TAMBAH MENU
+--------------------
+Urutan prompt: pilih menu 2 -> ID Menu -> Nama Menu -> Kategori -> Harga Satuan
+
+No | ID Menu | Nama Menu             | Kategori | Harga Satuan
+2  | MN01    | Nasi Goreng Spesial    | Makanan  | 25000
+2  | MN02    | Ayam Bakar Madu        | Makanan  | 30000
+2  | MN03    | Mie Goreng Jawa        | Makanan  | 22000
+2  | MN04    | Es Teh Manis           | Minuman  | 6000
+2  | MN05    | Kopi Susu Gula Aren    | Minuman  | 18000
+2  | MN06    | Kentang Goreng         | Snack    | 15000
+
+Contoh input pertama:
+Pilih menu: 2
+ID Menu: MN01
+Nama Menu: Nasi Goreng Spesial
+Kategori: Makanan
+Harga Satuan: 25000
+
+MENU 3 - TAMBAH ITEM PESANAN / RELASI
+-------------------------------------
+Urutan prompt: pilih menu 3 -> Nomor Order -> ID Menu -> Jumlah Porsi -> Catatan
+
+No | Nomor Order | ID Menu | Jumlah Porsi | Catatan
+3  | 104         | MN01    | 2            | Pedas sedang
+3  | 104         | MN04    | 2            | Kurangi gula
+3  | 104         | MN06    | 1            | Tambah saus keju
+3  | 102         | MN03    | 1            | Normal
+3  | 102         | MN05    | 2            | Less sugar
+3  | 106         | MN01    | 1            | Ekstra sambal
+3  | 106         | MN02    | 2            | Bumbu madu dipisah
+3  | 106         | MN04    | 3            | Es sedikit
+3  | 101         | MN01    | 3            | Tanpa acar
+3  | 101         | MN04    | 3            | Normal
+3  | 103         | MN06    | 2            | Bumbu balado
+3  | 103         | MN05    | 2            | Less ice
+3  | 105         | MN01    | 2            | Pedas
+3  | 105         | MN02    | 1            | Normal
+3  | 105         | MN04    | 2            | Kurangi gula
+3  | 107         | MN02    | 2            | Tambah sambal
+3  | 107         | MN03    | 1            | Tanpa sayur
+3  | 107         | MN06    | 1            | -
+
+Contoh input item pertama:
+Pilih menu: 3
+Nomor Order: 104
+ID Menu: MN01
+Jumlah Porsi: 2
+Catatan: Pedas sedang
+
+Urutan pengisian data lengkap:
+1. Masukkan semua Order di MENU 1.
+2. Masukkan semua Menu di MENU 2.
+3. Masukkan semua item relasi di MENU 3.
+
+Penting: Nomor Order dan ID Menu pada relasi harus sudah dimasukkan terlebih dahulu pada MENU 1 dan MENU 2. File ini adalah panduan input; program tidak
+membaca file ini secara otomatis.
