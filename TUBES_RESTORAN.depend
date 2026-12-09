@@ -1,12 +1,20 @@
 # depslib dependency file v1.0
-1795543200 source:main.cpp
+source:main.cpp
+    "pemesanan.h"
+source:menu.cpp
+    "pemesanan.h"
+source:pemesanan.cpp
     "pemesanan.h"
     <iomanip>
-
-1795543200 source:pemesanan.cpp
+source:mll_laporan.cpp
     "pemesanan.h"
     <iomanip>
-
-1795543200 pemesanan.h
+source:bst.cpp
+    "pemesanan.h"
+    <iomanip>
+source:analisis.cpp
+    "pemesanan.h"
+    <iomanip>
+source:pemesanan.h
     <iostream>
     <string>
