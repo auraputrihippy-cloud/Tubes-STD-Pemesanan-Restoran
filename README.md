@@ -34,14 +34,14 @@ Jika folder proyek berada di lokasi lain, ganti `~/Desktop/TUBES_STD` dengan lok
 | `mll_laporan.cpp` | Tampilan data, hitung relasi, dan pembaruan status |
 | `bst.cpp` | Operasi Binary Search Tree |
 | `analisis.cpp` | Analisis Topik 13 dan dealokasi struktur |
-| `dummy_data.txt` | Panduan data contoh untuk dimasukkan secara manual |
+| [`dummy_data.txt`](dummy_data.txt) | Panduan data contoh untuk dimasukkan secara manual |
 | `TUBES_RESTORAN.cbp` | Berkas proyek Code::Blocks |
 | `TUBES_RESTORAN.depend` | Informasi dependensi Code::Blocks |
 | `TUBES_RESTORAN.layout` | Tata letak berkas Code::Blocks |
 
 ## 🧭 Urutan Memasukkan Data Contoh
 
-Program **belum membaca `dummy_data.txt` secara otomatis**. Gunakan file itu sebagai contekan, lalu ketik datanya melalui menu program. Masukkan data dengan urutan berikut:
+Program **belum membaca `dummy_data.txt` secara otomatis**. Gunakan [dummy_data.txt](dummy_data.txt) sebagai contekan, lalu ketik datanya melalui menu program. Masukkan data dengan urutan berikut:
 
 1. **Order** — pilih menu `1`. Isi nomor Order, ID pelanggan, waktu pesan, dan status.
 2. **Menu** — pilih menu `2`. Isi ID Menu, nama, kategori, dan harga satuan.
