@@ -1,67 +1,64 @@
 #include "pemesanan.h"
 
-// I.S.: Pilihan dan seluruh struktur terinisialisasi. F.S.: Aksi menu dijalankan.
-void prosesPilihan(int pilihan, ListOrder &LO, ListMenu &LM, ListRelasi &LR, adrBST &rootBST) {
+// I.S.: Struktur siap. F.S.: Pilihan pengguna dijalankan.
+void prosesPilihan(int pilihan, ListOrder &lo, ListMenu &lm, ListRelasi &lr, adrBST &root) {
     switch (pilihan) {
-        case 1: menuTambahOrder(LO, rootBST); break;
-        case 2: menuTambahMenu(LM); break;
-        case 3: menuTambahRelasi(LO, LM, LR); break;
+        case 1: menuTambahOrder(lo, root); break;
+        case 2: menuTambahMenu(lm); break;
+        case 3: menuTambahRelasi(lo, lm, lr); break;
         case 4: {
-            int noOrder = inputInt("Nomor Order: ");
+            int nomor = inputInt("Nomor order: ");
             string status = inputLine("Status baru: ");
-            updateStatusOrder(LO, rootBST, noOrder, status);
+            updateStatusOrder(lo, root, nomor, status);
             break;
         }
-        case 5: deleteOrderByNomor(LO, LR, inputInt("Nomor Order: ")); break;
-        case 6: deleteMenuByID(LM, LR, inputLine("ID Menu: ")); break;
+        case 5: {
+            int nomor = inputInt("Nomor order: ");
+            if (findOrder(lo, nomor) != NULL) {
+                deleteOrderByNomor(lo, lr, nomor);
+                deleteBST(root, nomor);
+            } else cout << "Order tidak ditemukan.\n";
+            break;
+        }
+        case 6: deleteMenuByID(lm, lr, inputLine("ID menu: ")); break;
         case 7: {
-            int noOrder = inputInt("Nomor Order: ");
-            string idMenu = inputLine("ID Menu: ");
-            deleteRelasiTertentu(LR, noOrder, idMenu);
+            int nomor = inputInt("Nomor order: ");
+            string id = inputLine("ID menu: ");
+            deleteRelasiTertentu(lr, nomor, id);
             break;
         }
-        case 8: menuPencarianMLL(LO, LM, LR); break;
-        case 9: menuTampilkanMLL(LO, LM, LR); break;
-        case 10: menuHitungRelasi(LO, LM, LR); break;
-        case 11: menuInsertBST(rootBST); break;
-        case 12: menuCariBST(rootBST, LR); break;
-        case 13: menuHapusBST(rootBST); break;
-        case 14: menuTraversalBST(rootBST); break;
-        case 15: showStatistikBST(rootBST); break;
-        case 16: hitungTotalPorsiPerMenu(LM, LR); break;
-        case 17: analisisMenuBersamaan(LO, LM, LR); break;
-        case 18: hitungPendapatanPerMenu(LM, LR); break;
-        case 19:
-            analisisWaktuFavoritMenu(LM, LR, inputLine("ID Menu: "));
-            break;
-        case 0:
-            dealokasiSemua(LO, LM, LR, rootBST);
-            cout << "Memori MLL-02 dan BST dibersihkan. Program selesai." << endl;
-            break;
-        default: cout << "Pilihan tidak valid (0-19)." << endl;
+        case 8: menuPencarianMLL(lo, lm, lr); break;
+        case 9: menuTampilkanMLL(lo, lm, lr); break;
+        case 10: menuHitungRelasi(lo, lm, lr); break;
+        case 11: menuTambahOrder(lo, root); break;
+        case 12: menuCariBST(root, lr); break;
+        case 13: menuHapusBST(lo, lr, root); break;
+        case 14: menuTraversalBST(root); break;
+        case 15: showStatistikBST(root); break;
+        case 16: hitungTotalPorsiPerMenu(lm, lr); break;
+        case 17: analisisMenuBersamaan(lo, lm, lr); break;
+        case 18: hitungPendapatanPerMenu(lm, lr); break;
+        case 19: analisisWaktuFavoritMenu(lm, lr, inputLine("ID menu: ")); break;
+        default: if (pilihan != 0) cout << "Pilihan tidak valid.\n";
     }
 }
 
-// I.S.: Program dimulai. F.S.: Struktur dibersihkan setelah pengguna memilih keluar.
+// I.S.: Program dimulai. F.S.: Semua node dibersihkan saat keluar.
 int main() {
-    ListOrder LO;
-    ListMenu LM;
-    ListRelasi LR;
-    adrBST rootBST;
-
-    createListOrder(LO);
-    createListMenu(LM);
-    createListRelasi(LR);
-    createBST(rootBST);
-
+    ListOrder lo;
+    ListMenu lm;
+    ListRelasi lr;
+    adrBST root;
+    createListOrder(lo);
+    createListMenu(lm);
+    createListRelasi(lr);
+    createBST(root);
     int pilihan = -1;
-
     while (pilihan != 0) {
-        tampilkanMenuUtama();
-        pilihan = inputInt("Pilih menu (0-19): ");
-
-        prosesPilihan(pilihan, LO, LM, LR, rootBST);
+        tampilkanMenuUtama(cout);
+        pilihan = inputInt("Pilihan: ");
+        prosesPilihan(pilihan, lo, lm, lr, root);
     }
-
+    dealokasiSemua(lo, lm, lr, root);
     return 0;
 }

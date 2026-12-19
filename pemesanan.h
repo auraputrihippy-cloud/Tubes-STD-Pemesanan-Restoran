@@ -66,7 +66,7 @@ void showAllOrderWithMenu(ListOrder LO, ListRelasi LR);
 void showAllMenuWithOrder(ListMenu LM, ListRelasi LR);
 int countMenuByOrder(ListRelasi LR, int nomorOrder);
 int countOrderByMenu(ListRelasi LR, string idMenu);
-int calculateTotalBayarOrder(ListRelasi LR, int nomorOrder);
+long long calculateTotalBayarOrder(ListRelasi LR, int nomorOrder);
 
 // I.S.: root BST terdefinisi. F.S.: Operasi BST dijalankan pada root.
 void createBST(adrBST &root);
@@ -84,7 +84,7 @@ int countNodesBST(adrBST root);
 void showStatistikBST(adrBST root);
 
 // I.S.: Data relasi/menu/order tersedia. F.S.: Hasil analisis ditampilkan.
-int totalPorsiMenu(ListRelasi LR, adrMenu C);
+long long totalPorsiMenu(ListRelasi LR, adrMenu C);
 void hitungTotalPorsiPerMenu(ListMenu LM, ListRelasi LR);
 void analisisMenuBersamaan(ListOrder LO, ListMenu LM, ListRelasi LR);
 void hitungPendapatanPerMenu(ListMenu LM, ListRelasi LR);
@@ -97,16 +97,15 @@ void dealokasiSemua(ListOrder &LO, ListMenu &LM, ListRelasi &LR, adrBST &root);
 // I.S.: Struktur telah diinisialisasi. F.S.: Handler menu menjalankan operasi yang dipilih.
 int inputInt(string prompt);
 string inputLine(string prompt);
-void tampilkanMenuUtama();
+void tampilkanMenuUtama(ostream &out);
 void menuTambahOrder(ListOrder &LO, adrBST &root);
 void menuTambahMenu(ListMenu &LM);
 void menuTambahRelasi(ListOrder LO, ListMenu LM, ListRelasi &LR);
 void menuPencarianMLL(ListOrder LO, ListMenu LM, ListRelasi LR);
 void menuTampilkanMLL(ListOrder LO, ListMenu LM, ListRelasi LR);
 void menuHitungRelasi(ListOrder LO, ListMenu LM, ListRelasi LR);
-void menuInsertBST(adrBST &root);
 void menuCariBST(adrBST root, ListRelasi LR);
-void menuHapusBST(adrBST &root);
+void menuHapusBST(ListOrder &LO, ListRelasi &LR, adrBST &root);
 void menuTraversalBST(adrBST root);
 void prosesPilihan(int pilihan, ListOrder &LO, ListMenu &LM, ListRelasi &LR, adrBST &rootBST);
 

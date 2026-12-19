@@ -1,190 +1,107 @@
 #include "pemesanan.h"
-#include <iomanip>
 
-// I.S.: LO, BST, nomor Order, dan status baru tersedia. F.S.: Status node yang cocok diperbarui.
-void updateStatusOrder(ListOrder &LO, adrBST &root, int nomorOrder, string statusBaru) {
-    adrOrder P = findOrder(LO, nomorOrder);
-    adrBST B = searchBST(root, nomorOrder);
+// I.S.: LO dan BST siap. F.S.: Status order pada keduanya diperbarui jika ada.
+void updateStatusOrder(ListOrder &lo, adrBST &root, int nomor, string status) {
+    adrOrder p = findOrder(lo, nomor);
+    adrBST b = searchBST(root, nomor);
+    if (p != NULL && b != NULL && status != "") {
+        p->info.statusPesanan = status;
+        b->info.statusPesanan = status;
+        cout << "Status diperbarui.\n";
+    } else cout << "Order atau status tidak valid.\n";
+}
 
-    if (P == NULL && B == NULL) {
-        cout << "Order #" << nomorOrder << " tidak ditemukan." << endl;
-    } else {
-        if (P != NULL) {
-            P->info.statusPesanan = statusBaru;
-        }
-        if (B != NULL) {
-            B->info.statusPesanan = statusBaru;
-        }
-        cout << "Status Order #" << nomorOrder << " berhasil diperbarui menjadi '" << statusBaru << "'." << endl;
+// I.S.: LO siap. F.S.: Semua order ditampilkan.
+void showAllOrder(ListOrder lo) {
+    adrOrder p = lo.first;
+    if (p == NULL) cout << "Belum ada order.\n";
+    while (p != NULL) {
+        cout << p->info.nomorOrder << " | " << p->info.idPelanggan << " | "
+             << p->info.waktuPesan << " | " << p->info.statusPesanan << "\n";
+        p = p->next;
     }
 }
 
-// I.S.: LO terdefinisi. F.S.: Seluruh Order ditampilkan.
-void showAllOrder(ListOrder LO) {
-    cout << "\n==================== DAFTAR ORDER (PARENT) ====================" << endl;
-    cout << left << setw(10) << "NO ORDER"
-         << setw(16) << "ID PELANGGAN"
-         << setw(14) << "WAKTU PESAN"
-         << setw(16) << "STATUS" << endl;
-    cout << "---------------------------------------------------------------" << endl;
-
-    if (isEmptyOrder(LO)) {
-        cout << "(Belum ada data order)" << endl;
-    } else {
-        adrOrder P = LO.first;
-        while (P != NULL) {
-            cout << left << setw(10) << P->info.nomorOrder
-                 << setw(16) << P->info.idPelanggan
-                 << setw(14) << P->info.waktuPesan
-                 << setw(16) << P->info.statusPesanan << endl;
-            P = P->next;
-        }
+// I.S.: LM siap. F.S.: Semua menu ditampilkan.
+void showAllMenu(ListMenu lm) {
+    adrMenu c = lm.first;
+    if (c == NULL) cout << "Belum ada menu.\n";
+    while (c != NULL) {
+        cout << c->info.idMenu << " | " << c->info.namaMenu << " | "
+             << c->info.kategori << " | Rp " << c->info.hargaSatuan << "\n";
+        c = c->next;
     }
-    cout << "===============================================================" << endl;
 }
 
-// I.S.: LM terdefinisi. F.S.: Seluruh Menu ditampilkan.
-void showAllMenu(ListMenu LM) {
-    cout << "\n======================== DAFTAR MENU (CHILD) ========================" << endl;
-    cout << left << setw(10) << "ID MENU"
-         << setw(26) << "NAMA MENU"
-         << setw(14) << "KATEGORI"
-         << setw(14) << "HARGA SATUAN" << endl;
-    cout << "---------------------------------------------------------------------" << endl;
-
-    if (isEmptyMenu(LM)) {
-        cout << "(Belum ada data menu)" << endl;
-    } else {
-        adrMenu C = LM.first;
-        while (C != NULL) {
-            cout << left << setw(10) << C->info.idMenu
-                 << setw(26) << C->info.namaMenu
-                 << setw(14) << C->info.kategori
-                 << "Rp " << C->info.hargaSatuan << endl;
-            C = C->next;
-        }
-    }
-    cout << "=====================================================================" << endl;
-}
-
-// I.S.: LO dan LR terdefinisi. F.S.: Order beserta Menu terkait ditampilkan.
-void showAllOrderWithMenu(ListOrder LO, ListRelasi LR) {
-    cout << "\n=============== DAFTAR SELURUH ORDER BESERTA MENU ===============" << endl;
-    if (isEmptyOrder(LO)) {
-        cout << "(Belum ada data order)" << endl;
-    } else {
-        adrOrder P = LO.first;
-        while (P != NULL) {
-            cout << "\n[Order #" << P->info.nomorOrder << "]"
-                 << " | Pelanggan: " << P->info.idPelanggan
-                 << " | Waktu: " << P->info.waktuPesan
-                 << " (" << getSlotWaktu(P->info.waktuPesan) << ")"
-                 << " | Status: " << P->info.statusPesanan << endl;
-
-            adrRelasi R = LR.first;
-            bool adaItem = false;
-            int totalJenisMenu = 0, totalBayar = 0;
-
-            while (R != NULL) {
-                if (R->parent == P && R->child != NULL) {
-                    int subtotal = R->info.jumlahPorsi * R->info.hargaSaatPesan;
-                    totalBayar += subtotal;
-                    totalJenisMenu++;
-                    cout << "   -> [" << R->child->info.idMenu << "] "
-                         << R->child->info.namaMenu
-                         << " (" << R->info.jumlahPorsi << " x Rp " << R->info.hargaSaatPesan
-                         << " = Rp " << subtotal << ")"
-                         << " | Catatan: " << R->info.catatan << endl;
-                    adaItem = true;
-                }
-                R = R->next;
+// I.S.: LO dan LR siap. F.S.: Setiap order dan itemnya ditampilkan.
+void showAllOrderWithMenu(ListOrder lo, ListRelasi lr) {
+    adrOrder p = lo.first;
+    while (p != NULL) {
+        cout << "Order " << p->info.nomorOrder << " | " << p->info.idPelanggan << "\n";
+        adrRelasi r = lr.first;
+        while (r != NULL) {
+            if (r->parent == p) {
+                cout << "  " << r->child->info.namaMenu << " | " << r->info.jumlahPorsi
+                     << " porsi @ Rp " << r->info.hargaSaatPesan
+                     << " | " << r->info.catatan << "\n";
             }
+            r = r->next;
+        }
+        cout << "  Total Rp " << calculateTotalBayarOrder(lr, p->info.nomorOrder) << "\n";
+        p = p->next;
+    }
+    if (lo.first == NULL) cout << "Belum ada order.\n";
+}
 
-            if (!adaItem) {
-                cout << "   -> (Belum ada item menu yang dipesan)" << endl;
-            } else {
-                cout << "   Total Jenis Menu: " << totalJenisMenu
-                     << " | Total Bayar: Rp " << totalBayar << endl;
+// I.S.: LM dan LR siap. F.S.: Setiap menu dan order terkait ditampilkan.
+void showAllMenuWithOrder(ListMenu lm, ListRelasi lr) {
+    adrMenu c = lm.first;
+    while (c != NULL) {
+        cout << c->info.namaMenu << "\n";
+        adrRelasi r = lr.first;
+        while (r != NULL) {
+            if (r->child == c) {
+                cout << "  Order " << r->parent->info.nomorOrder
+                     << " | " << r->info.jumlahPorsi << " porsi\n";
             }
-            P = P->next;
+            r = r->next;
         }
+        c = c->next;
     }
-    cout << "=================================================================" << endl;
+    if (lm.first == NULL) cout << "Belum ada menu.\n";
 }
 
-// I.S.: LM dan LR terdefinisi. F.S.: Menu beserta Order terkait ditampilkan.
-void showAllMenuWithOrder(ListMenu LM, ListRelasi LR) {
-    cout << "\n=============== DAFTAR SELURUH MENU BESERTA ORDER ===============" << endl;
-    if (isEmptyMenu(LM)) {
-        cout << "(Belum ada data menu)" << endl;
-    } else {
-        adrMenu C = LM.first;
-        while (C != NULL) {
-            cout << "\n[" << C->info.idMenu << "] " << C->info.namaMenu
-                 << " (" << C->info.kategori << " | Rp " << C->info.hargaSatuan << ")" << endl;
-
-            adrRelasi R = LR.first;
-            bool adaOrder = false;
-
-            while (R != NULL) {
-                if (R->child == C && R->parent != NULL) {
-                    cout << "   -> Order #" << R->parent->info.nomorOrder
-                         << " (Pelanggan: " << R->parent->info.idPelanggan
-                         << ", Waktu: " << R->parent->info.waktuPesan
-                         << ", Porsi: " << R->info.jumlahPorsi
-                         << ", Status: " << R->parent->info.statusPesanan << ")" << endl;
-                    adaOrder = true;
-                }
-                R = R->next;
-            }
-
-            if (!adaOrder) {
-                cout << "   -> (Belum pernah dipesan)" << endl;
-            } else {
-                cout << "   Total Order Memesan Menu Ini: " << countOrderByMenu(LR, C->info.idMenu) << endl;
-            }
-            C = C->next;
-        }
+// I.S.: LR dan nomor order tersedia. F.S.: Jumlah jenis menu dikembalikan.
+int countMenuByOrder(ListRelasi lr, int nomor) {
+    int jumlah = 0;
+    adrRelasi r = lr.first;
+    while (r != NULL) {
+        if (r->parent->info.nomorOrder == nomor) jumlah++;
+        r = r->next;
     }
-    cout << "=================================================================" << endl;
+    return jumlah;
 }
 
-// I.S.: LR dan nomor Order tersedia. F.S.: Jumlah Menu terkait dikembalikan.
-int countMenuByOrder(ListRelasi LR, int nomorOrder) {
-    int count = 0;
-    adrRelasi R = LR.first;
-    while (R != NULL) {
-        if (R->parent != NULL && R->parent->info.nomorOrder == nomorOrder) {
-            count++;
-        }
-        R = R->next;
+// I.S.: LR dan ID menu tersedia. F.S.: Jumlah order terkait dikembalikan.
+int countOrderByMenu(ListRelasi lr, string id) {
+    int jumlah = 0;
+    string target = toLowerString(id);
+    adrRelasi r = lr.first;
+    while (r != NULL) {
+        if (toLowerString(r->child->info.idMenu) == target) jumlah++;
+        r = r->next;
     }
-    return count;
+    return jumlah;
 }
 
-// I.S.: LR dan ID Menu tersedia. F.S.: Jumlah Order terkait dikembalikan.
-int countOrderByMenu(ListRelasi LR, string idMenu) {
-    int count = 0;
-    string target = toLowerString(idMenu);
-    adrRelasi R = LR.first;
-    while (R != NULL) {
-        if (R->child != NULL && toLowerString(R->child->info.idMenu) == target) {
-            count++;
-        }
-        R = R->next;
-    }
-    return count;
-}
-
-// I.S.: LR dan nomor Order tersedia. F.S.: Total tagihan dikembalikan.
-int calculateTotalBayarOrder(ListRelasi LR, int nomorOrder) {
-    int total = 0;
-    adrRelasi R = LR.first;
-    while (R != NULL) {
-        if (R->parent != NULL && R->parent->info.nomorOrder == nomorOrder) {
-            total += (R->info.jumlahPorsi * R->info.hargaSaatPesan);
-        }
-        R = R->next;
+// I.S.: LR dan nomor order tersedia. F.S.: Total tagihan dikembalikan.
+long long calculateTotalBayarOrder(ListRelasi lr, int nomor) {
+    long long total = 0;
+    adrRelasi r = lr.first;
+    while (r != NULL) {
+        if (r->parent->info.nomorOrder == nomor)
+            total += 1LL * r->info.jumlahPorsi * r->info.hargaSaatPesan;
+        r = r->next;
     }
     return total;
 }

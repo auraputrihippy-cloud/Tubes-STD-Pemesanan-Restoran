@@ -1,5 +1,4 @@
 #include "pemesanan.h"
-#include <iomanip>
 
 // I.S.: LO tersedia. F.S.: first dan last bernilai NULL.
 void createListOrder(ListOrder &LO) {
@@ -259,7 +258,7 @@ void deleteFirstRelasi(ListRelasi &LR, adrRelasi &R) {
 
 // I.S.: LR dan predecessor tersedia. F.S.: Relasi berikutnya dilepas jika ada.
 void deleteAfterRelasi(ListRelasi &LR, adrRelasi prec, adrRelasi &R) {
-    if (prec == NULL || prec->next == NULL) {
+    if (LR.first == NULL || prec == NULL || prec->next == NULL) {
         R = NULL;
     } else {
         R = prec->next;

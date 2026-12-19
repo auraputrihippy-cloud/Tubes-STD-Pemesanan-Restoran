@@ -1,5 +1,4 @@
 #include "pemesanan.h"
-#include <iomanip>
 
 // I.S.: Root BST tersedia. F.S.: Root bernilai NULL.
 void createBST(adrBST &root) {
@@ -93,10 +92,8 @@ void deleteBST(adrBST &root, int nomorOrder) {
 
 // I.S.: Node BST tersedia. F.S.: Kolom data node dicetak.
 void cetakDataBST(adrBST node) {
-    cout << left << setw(10) << node->info.nomorOrder
-         << setw(16) << node->info.idPelanggan
-         << setw(14) << node->info.waktuPesan
-         << setw(16) << node->info.statusPesanan << endl;
+    cout << node->info.nomorOrder << " | " << node->info.idPelanggan
+         << " | " << node->info.waktuPesan << " | " << node->info.statusPesanan << "\n";
 }
 
 // I.S.: Root BST terdefinisi. F.S.: Isi BST dicetak secara in-order.
