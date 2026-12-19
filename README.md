@@ -1,29 +1,29 @@
 # Pemesanan Menu Restoran
 
-Program konsol C++ untuk topik 13. Kode ini merupakan penyesuaian dari repositori awal dengan bantuan AI. Sesuai aturan tugas, kelompok perlu mengerjakan dan memahami sendiri hasil akhir yang dikumpulkan.
+Draf pembelajaran C++ untuk topik 13. Penyesuaian kode menggunakan bantuan AI. Aturan tugas melarang hasil LLM sebagai karya kelompok. Kelompok perlu menyusun dan mengerjakan solusi sendiri sesuai ketentuan dosen.
 
 ## Menjalankan
 
-Buka `TUBES_RESTORAN.cbp` di Code::Blocks lalu pilih Build and Run. Melalui terminal, gunakan perintah berikut dari folder proyek.
+Buka `TUBES_RESTORAN.cbp` di Code::Blocks lalu pilih Build and Run. Di terminal, dari folder proyek gunakan
 
 ```sh
-g++ -std=c++11 -Wall -Wextra -pedantic main.cpp menu.cpp pemesanan.cpp mll_laporan.cpp bst.cpp analisis.cpp -o restoran
+g++ -std=c++11 -Wall -Wextra -pedantic main.cpp menu.cpp list.cpp pemesanan.cpp mll_laporan.cpp bst.cpp analisis.cpp -o restoran
 ./restoran
 ```
 
-## Struktur
+## Peta materi
 
-- `pemesanan.h` berisi tipe data dan deklarasi ADT.
-- `pemesanan.cpp` berisi operasi list Order, Menu, dan Relasi. Relasi berdiri sendiri dan menunjuk Order serta Menu. Order memakai insert last, Menu dan Relasi memakai insert first.
-- `bst.cpp` menyimpan riwayat berdasarkan nomor order.
-- `mll_laporan.cpp` menampilkan dan menghitung relasi serta memperbarui status.
-- `analisis.cpp` menghitung porsi, pasangan menu, pendapatan, dan waktu favorit.
-- `menu.cpp` menangani input. `main.cpp` menjalankan pilihan.
+- Modul 3, halaman 32–35: deklarasi ADT di header dan implementasi di cpp. Spesifikasi operasi dicantumkan pada header.
+- Modul 4 dan 6, halaman 36–46 dan 51–57: list dengan pointer. Order dan Menu menggunakan first, last, next, prev. Relasi menggunakan first dan next.
+- Modul 10, halaman 78–87: hubungan antarlist. Tugas meminta MLL-02 sehingga list relasi berada di luar parent.
+- Modul 12, halaman 89–100: BST dengan left dan right, pencarian, traversal rekursif, tinggi, dan jumlah node.
 
-Penambahan dan penghapusan order juga memperbarui BST. Menghapus menu menghapus relasinya. Data disimpan selama program berjalan.
+## Berkas
 
-## Contoh
+`tipe_data.h` memuat data. `list.h` dan `list.cpp` memuat operasi dasar list. `bst.h` dan `bst.cpp` memuat BST. `pemesanan.h` dan `pemesanan.cpp` memuat operasi pemesanan. Berkas lain menangani laporan, analisis, dan menu konsol.
 
-Tambah order dengan pilihan 1, menu dengan pilihan 2, lalu item dengan pilihan 3. Pilihan 16–19 menampilkan analisis. Waktu favorit dihitung berdasarkan porsi pada slot pagi (05–10), siang (11–14), sore (15–17), dan malam (18–04). Pendapatan memakai harga saat item dimasukkan.
+## Alur
 
-Untuk latihan COTS, telusuri penghapusan node BST dengan nol, satu, dan dua anak, serta penghapusan relasi ketika order dihapus.
+Pilih 1 untuk order, 2 untuk menu, lalu 3 untuk item. Penambahan dan penghapusan order juga memperbarui BST. Pilihan 16–19 menghitung porsi, pasangan menu, pendapatan, dan waktu favorit. Waktu favorit memakai jumlah porsi per slot. Data hanya tersimpan selama program berjalan.
+
+Untuk latihan COTS, telusuri perubahan pointer saat menghapus relasi dan saat menghapus BST dengan nol, satu, atau dua anak.

@@ -46,8 +46,8 @@ void tampilkanMenuUtama(ostream &out) {
 void menuTambahOrder(ListOrder &lo, adrBST &root) {
     infotypeOrder data;
     data.nomorOrder = inputInt("Nomor order: ");
-    if (data.nomorOrder > 0 && findOrder(lo, data.nomorOrder) == NULL &&
-        searchBST(root, data.nomorOrder) == NULL) {
+    if (data.nomorOrder > 0 && findOrder(lo, data.nomorOrder) == Nil &&
+        searchBST(root, data.nomorOrder) == Nil) {
         data.idPelanggan = inputLine("ID pelanggan: ");
         data.waktuPesan = inputLine("Waktu (HH:MM): ");
         data.statusPesanan = inputLine("Status: ");
@@ -64,7 +64,7 @@ void menuTambahOrder(ListOrder &lo, adrBST &root) {
 void menuTambahMenu(ListMenu &lm) {
     infotypeMenu data;
     data.idMenu = inputLine("ID menu: ");
-    if (data.idMenu != "" && findMenu(lm, data.idMenu) == NULL) {
+    if (data.idMenu != "" && findMenu(lm, data.idMenu) == Nil) {
         data.namaMenu = inputLine("Nama menu: ");
         data.kategori = inputLine("Kategori: ");
         data.hargaSatuan = inputInt("Harga satuan: ");
@@ -81,9 +81,9 @@ void menuTambahRelasi(ListOrder lo, ListMenu lm, ListRelasi &lr) {
     string id = inputLine("ID menu: ");
     adrOrder p = findOrder(lo, nomor);
     adrMenu c = findMenu(lm, id);
-    if (p == NULL || c == NULL) {
+    if (p == Nil || c == Nil) {
         cout << "Order atau menu tidak ditemukan.\n";
-    } else if (findRelasi(lr, nomor, id) != NULL) {
+    } else if (findRelasi(lr, nomor, id) != Nil) {
         cout << "Item sudah ada. Hapus item lama jika ingin menggantinya.\n";
     } else {
         infotypeRelasi data;
@@ -105,7 +105,7 @@ void menuPencarianMLL(ListOrder lo, ListMenu lm, ListRelasi lr) {
         int nomor = inputInt("Nomor order: ");
         adrOrder p = findOrder(lo, nomor);
         if (pilihan == 1) {
-            if (p != NULL) cout << p->info.idPelanggan << " | " << p->info.waktuPesan
+            if (p != Nil) cout << p->info.idPelanggan << " | " << p->info.waktuPesan
                                 << " | " << p->info.statusPesanan << "\n";
             else cout << "Order tidak ditemukan.\n";
         } else {
@@ -114,7 +114,7 @@ void menuPencarianMLL(ListOrder lo, ListMenu lm, ListRelasi lr) {
         }
     } else if (pilihan == 2) {
         adrMenu c = findMenu(lm, inputLine("ID menu: "));
-        if (c != NULL) cout << c->info.namaMenu << " | " << c->info.kategori
+        if (c != Nil) cout << c->info.namaMenu << " | " << c->info.kategori
                             << " | Rp " << c->info.hargaSatuan << "\n";
         else cout << "Menu tidak ditemukan.\n";
     } else cout << "Pilihan tidak valid.\n";
@@ -135,11 +135,11 @@ void menuHitungRelasi(ListOrder lo, ListMenu lm, ListRelasi lr) {
     int pilihan = inputInt("1 Menu per order | 2 Order per menu: ");
     if (pilihan == 1) {
         int nomor = inputInt("Nomor order: ");
-        if (findOrder(lo, nomor) != NULL) cout << countMenuByOrder(lr, nomor) << "\n";
+        if (findOrder(lo, nomor) != Nil) cout << countMenuByOrder(lr, nomor) << "\n";
         else cout << "Order tidak ditemukan.\n";
     } else if (pilihan == 2) {
         string id = inputLine("ID menu: ");
-        if (findMenu(lm, id) != NULL) cout << countOrderByMenu(lr, id) << "\n";
+        if (findMenu(lm, id) != Nil) cout << countOrderByMenu(lr, id) << "\n";
         else cout << "Menu tidak ditemukan.\n";
     } else cout << "Pilihan tidak valid.\n";
 }
@@ -148,7 +148,7 @@ void menuHitungRelasi(ListOrder lo, ListMenu lm, ListRelasi lr) {
 void menuCariBST(adrBST root, ListRelasi lr) {
     int nomor = inputInt("Nomor order: ");
     adrBST node = searchBST(root, nomor);
-    if (node != NULL) {
+    if (node != Nil) {
         cout << node->info.nomorOrder << " | " << node->info.idPelanggan
              << " | " << node->info.waktuPesan << " | " << node->info.statusPesanan
              << " | Tagihan Rp " << calculateTotalBayarOrder(lr, nomor) << "\n";
@@ -158,7 +158,7 @@ void menuCariBST(adrBST root, ListRelasi lr) {
 // I.S.: LO, LR, dan BST siap. F.S.: Order terpilih dihapus dari kedua struktur.
 void menuHapusBST(ListOrder &lo, ListRelasi &lr, adrBST &root) {
     int nomor = inputInt("Nomor order yang dihapus: ");
-    if (findOrder(lo, nomor) != NULL) {
+    if (findOrder(lo, nomor) != Nil) {
         deleteOrderByNomor(lo, lr, nomor);
         deleteBST(root, nomor);
     } else cout << "Order tidak ditemukan.\n";

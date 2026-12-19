@@ -14,7 +14,7 @@ void prosesPilihan(int pilihan, ListOrder &lo, ListMenu &lm, ListRelasi &lr, adr
         }
         case 5: {
             int nomor = inputInt("Nomor order: ");
-            if (findOrder(lo, nomor) != NULL) {
+            if (findOrder(lo, nomor) != Nil) {
                 deleteOrderByNomor(lo, lr, nomor);
                 deleteBST(root, nomor);
             } else cout << "Order tidak ditemukan.\n";

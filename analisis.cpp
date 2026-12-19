@@ -4,7 +4,7 @@
 long long totalPorsiMenu(ListRelasi lr, adrMenu c) {
     long long total = 0;
     adrRelasi r = lr.first;
-    while (r != NULL) {
+    while (r != Nil) {
         if (r->child == c) total += r->info.jumlahPorsi;
         r = r->next;
     }
@@ -15,7 +15,7 @@ long long totalPorsiMenu(ListRelasi lr, adrMenu c) {
 void hitungTotalPorsiPerMenu(ListMenu lm, ListRelasi lr) {
     long long terbanyak = 0;
     adrMenu c = lm.first;
-    while (c != NULL) {
+    while (c != Nil) {
         long long total = totalPorsiMenu(lr, c);
         cout << c->info.namaMenu << " | " << total << " porsi\n";
         if (total > terbanyak) terbanyak = total;
@@ -25,7 +25,7 @@ void hitungTotalPorsiPerMenu(ListMenu lm, ListRelasi lr) {
     else {
         cout << "Paling diminati: ";
         c = lm.first;
-        while (c != NULL) {
+        while (c != Nil) {
             if (totalPorsiMenu(lr, c) == terbanyak) cout << c->info.namaMenu << " ";
             c = c->next;
         }
@@ -37,15 +37,15 @@ void hitungTotalPorsiPerMenu(ListMenu lm, ListRelasi lr) {
 void analisisMenuBersamaan(ListOrder lo, ListMenu lm, ListRelasi lr) {
     int tertinggi = 0;
     adrMenu a = lm.first;
-    while (a != NULL) {
+    while (a != Nil) {
         adrMenu b = a->next;
-        while (b != NULL) {
+        while (b != Nil) {
             int jumlah = 0;
             adrOrder p = lo.first;
-            while (p != NULL) {
+            while (p != Nil) {
                 int nomor = p->info.nomorOrder;
-                if (findRelasi(lr, nomor, a->info.idMenu) != NULL &&
-                    findRelasi(lr, nomor, b->info.idMenu) != NULL) jumlah++;
+                if (findRelasi(lr, nomor, a->info.idMenu) != Nil &&
+                    findRelasi(lr, nomor, b->info.idMenu) != Nil) jumlah++;
                 p = p->next;
             }
             if (jumlah > 0) cout << a->info.namaMenu << " + " << b->info.namaMenu
@@ -62,10 +62,10 @@ void analisisMenuBersamaan(ListOrder lo, ListMenu lm, ListRelasi lr) {
 // I.S.: LM dan LR siap. F.S.: Pendapatan dihitung memakai harga saat pesan.
 void hitungPendapatanPerMenu(ListMenu lm, ListRelasi lr) {
     adrMenu c = lm.first;
-    while (c != NULL) {
+    while (c != Nil) {
         long long total = 0;
         adrRelasi r = lr.first;
-        while (r != NULL) {
+        while (r != Nil) {
             if (r->child == c) total += 1LL * r->info.jumlahPorsi * r->info.hargaSaatPesan;
             r = r->next;
         }
@@ -77,12 +77,12 @@ void hitungPendapatanPerMenu(ListMenu lm, ListRelasi lr) {
 // I.S.: ID menu dan data tersedia. F.S.: Slot favorit berdasarkan jumlah porsi ditampilkan.
 void analisisWaktuFavoritMenu(ListMenu lm, ListRelasi lr, string id) {
     adrMenu c = findMenu(lm, id);
-    if (c == NULL) cout << "Menu tidak ditemukan.\n";
+    if (c == Nil) cout << "Menu tidak ditemukan.\n";
     else {
         string slot[4] = {"Pagi", "Siang", "Sore", "Malam"};
         long long porsi[4] = {0, 0, 0, 0};
         adrRelasi r = lr.first;
-        while (r != NULL) {
+        while (r != Nil) {
             if (r->child == c) {
                 string waktu = getSlotWaktu(r->parent->info.waktuPesan);
                 for (int i = 0; i < 4; i++)
@@ -141,31 +141,21 @@ string toLowerString(string teks) {
     return hasil;
 }
 
-// I.S.: Root BST terdefinisi. F.S.: Semua node dilepas dan root menjadi NULL.
-void deleteAllBST(adrBST &root) {
-    if (root != NULL) {
-        deleteAllBST(root->left);
-        deleteAllBST(root->right);
-        delete root;
-        root = NULL;
-    }
-}
-
 // I.S.: Seluruh struktur terdefinisi. F.S.: Semua node MLL dan BST dilepas.
 void dealokasiSemua(ListOrder &LO, ListMenu &LM, ListRelasi &LR, adrBST &root) {
-    adrRelasi R = NULL;
+    adrRelasi R = Nil;
     while (!isEmptyRelasi(LR)) {
         deleteFirstRelasi(LR, R);
         delete R;
     }
 
-    adrOrder P = NULL;
+    adrOrder P = Nil;
     while (!isEmptyOrder(LO)) {
         deleteFirstOrder(LO, P);
         delete P;
     }
 
-    adrMenu C = NULL;
+    adrMenu C = Nil;
     while (!isEmptyMenu(LM)) {
         deleteFirstMenu(LM, C);
         delete C;

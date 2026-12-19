@@ -1,22 +1,22 @@
-#include "pemesanan.h"
+#include "bst.h"
 
-// I.S.: Root BST tersedia. F.S.: Root bernilai NULL.
+// I.S.: Root BST tersedia. F.S.: Root bernilai Nil.
 void createBST(adrBST &root) {
-    root = NULL;
+    root = Nil;
 }
 
 // I.S.: Data Order tersedia. F.S.: Alamat node BST baru dikembalikan.
 adrBST allocateBST(infotypeOrder data) {
     adrBST node = new NodeBST;
     node->info = data;
-    node->left = NULL;
-    node->right = NULL;
+    node->left = Nil;
+    node->right = Nil;
     return node;
 }
 
 // I.S.: BST dan data Order tersedia. F.S.: Node disisipkan menurut nomor Order.
 void insertBST(adrBST &root, infotypeOrder data) {
-    if (root == NULL) {
+    if (root == Nil) {
         root = allocateBST(data);
     } else if (data.nomorOrder < root->info.nomorOrder) {
         insertBST(root->left, data);
@@ -25,11 +25,11 @@ void insertBST(adrBST &root, infotypeOrder data) {
     }
 }
 
-// I.S.: BST dan key tersedia. F.S.: Node yang cocok atau NULL dikembalikan.
+// I.S.: BST dan key tersedia. F.S.: Node yang cocok atau Nil dikembalikan.
 adrBST searchBST(adrBST root, int nomorOrder) {
     adrBST curr = root;
-    adrBST hasil = NULL;
-    while (curr != NULL && hasil == NULL) {
+    adrBST hasil = Nil;
+    while (curr != Nil && hasil == Nil) {
         if (nomorOrder == curr->info.nomorOrder) {
             hasil = curr;
         } else if (nomorOrder < curr->info.nomorOrder) {
@@ -41,19 +41,19 @@ adrBST searchBST(adrBST root, int nomorOrder) {
     return hasil;
 }
 
-// I.S.: Root BST tersedia. F.S.: Node ber-key minimum atau NULL dikembalikan.
+// I.S.: Root BST tersedia. F.S.: Node ber-key minimum atau Nil dikembalikan.
 adrBST findMinBST(adrBST root) {
     adrBST curr = root;
-    while (curr != NULL && curr->left != NULL) {
+    while (curr != Nil && curr->left != Nil) {
         curr = curr->left;
     }
     return curr;
 }
 
-// I.S.: Root BST tersedia. F.S.: Node ber-key maksimum atau NULL dikembalikan.
+// I.S.: Root BST tersedia. F.S.: Node ber-key maksimum atau Nil dikembalikan.
 adrBST findMaxBST(adrBST root) {
     adrBST curr = root;
-    while (curr != NULL && curr->right != NULL) {
+    while (curr != Nil && curr->right != Nil) {
         curr = curr->right;
     }
     return curr;
@@ -61,22 +61,22 @@ adrBST findMaxBST(adrBST root) {
 
 // I.S.: BST dan key tersedia. F.S.: Node dengan key tersebut dihapus jika ada.
 void deleteBST(adrBST &root, int nomorOrder) {
-    if (root != NULL) {
+    if (root != Nil) {
         if (nomorOrder < root->info.nomorOrder) {
             deleteBST(root->left, nomorOrder);
         } else if (nomorOrder > root->info.nomorOrder) {
             deleteBST(root->right, nomorOrder);
         } else {
-            if (root->left == NULL && root->right == NULL) {
+            if (root->left == Nil && root->right == Nil) {
                 delete root;
-                root = NULL;
+                root = Nil;
             }
-            else if (root->left == NULL) {
+            else if (root->left == Nil) {
                 adrBST temp = root;
                 root = root->right;
                 delete temp;
             }
-            else if (root->right == NULL) {
+            else if (root->right == Nil) {
                 adrBST temp = root;
                 root = root->left;
                 delete temp;
@@ -98,7 +98,7 @@ void cetakDataBST(adrBST node) {
 
 // I.S.: Root BST terdefinisi. F.S.: Isi BST dicetak secara in-order.
 void inOrderBST(adrBST root) {
-    if (root != NULL) {
+    if (root != Nil) {
         inOrderBST(root->left);
         cetakDataBST(root);
         inOrderBST(root->right);
@@ -107,7 +107,7 @@ void inOrderBST(adrBST root) {
 
 // I.S.: Root BST terdefinisi. F.S.: Isi BST dicetak secara pre-order.
 void preOrderBST(adrBST root) {
-    if (root != NULL) {
+    if (root != Nil) {
         cetakDataBST(root);
         preOrderBST(root->left);
         preOrderBST(root->right);
@@ -116,7 +116,7 @@ void preOrderBST(adrBST root) {
 
 // I.S.: Root BST terdefinisi. F.S.: Isi BST dicetak secara post-order.
 void postOrderBST(adrBST root) {
-    if (root != NULL) {
+    if (root != Nil) {
         postOrderBST(root->left);
         postOrderBST(root->right);
         cetakDataBST(root);
@@ -126,7 +126,7 @@ void postOrderBST(adrBST root) {
 // I.S.: Root BST terdefinisi. F.S.: Tinggi BST dikembalikan.
 int heightBST(adrBST root) {
     int hasil = 0;
-    if (root != NULL) {
+    if (root != Nil) {
         int kiri = heightBST(root->left);
         int kanan = heightBST(root->right);
         if (kiri > kanan) {
@@ -141,7 +141,7 @@ int heightBST(adrBST root) {
 // I.S.: Root BST terdefinisi. F.S.: Jumlah node BST dikembalikan.
 int countNodesBST(adrBST root) {
     int hasil = 0;
-    if (root != NULL) {
+    if (root != Nil) {
         hasil = 1 + countNodesBST(root->left) + countNodesBST(root->right);
     }
     return hasil;
@@ -150,7 +150,7 @@ int countNodesBST(adrBST root) {
 // I.S.: BST terdefinisi. F.S.: Statistik BST ditampilkan.
 void showStatistikBST(adrBST root) {
     cout << "\n================ STATISTIK BST RIWAYAT ORDER ================" << endl;
-    if (root == NULL) {
+    if (root == Nil) {
         cout << "BST masih kosong." << endl;
     } else {
         adrBST minNode = findMinBST(root);
@@ -165,4 +165,14 @@ void showStatistikBST(adrBST root) {
         cout << "Jumlah Total Node    : " << countNodesBST(root) << endl;
     }
     cout << "=============================================================" << endl;
+}
+
+// I.S.: Root BST terdefinisi. F.S.: Semua node dilepas dan root menjadi Nil.
+void deleteAllBST(adrBST &root) {
+    if (root != Nil) {
+        deleteAllBST(root->left);
+        deleteAllBST(root->right);
+        delete root;
+        root = Nil;
+    }
 }

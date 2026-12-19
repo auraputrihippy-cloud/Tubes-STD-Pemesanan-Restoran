@@ -33,6 +33,10 @@
     <Unit filename="bst.cpp" />
     <Unit filename="analisis.cpp" />
     <Unit filename="pemesanan.h" />
+    <Unit filename="tipe_data.h" />
+    <Unit filename="list.h" />
+    <Unit filename="list.cpp" />
+    <Unit filename="bst.h" />
     <Extensions />
   </Project>
 </CodeBlocks_project_file>

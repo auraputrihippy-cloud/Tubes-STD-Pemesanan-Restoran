@@ -4,7 +4,7 @@
 void updateStatusOrder(ListOrder &lo, adrBST &root, int nomor, string status) {
     adrOrder p = findOrder(lo, nomor);
     adrBST b = searchBST(root, nomor);
-    if (p != NULL && b != NULL && status != "") {
+    if (p != Nil && b != Nil && status != "") {
         p->info.statusPesanan = status;
         b->info.statusPesanan = status;
         cout << "Status diperbarui.\n";
@@ -14,8 +14,8 @@ void updateStatusOrder(ListOrder &lo, adrBST &root, int nomor, string status) {
 // I.S.: LO siap. F.S.: Semua order ditampilkan.
 void showAllOrder(ListOrder lo) {
     adrOrder p = lo.first;
-    if (p == NULL) cout << "Belum ada order.\n";
-    while (p != NULL) {
+    if (p == Nil) cout << "Belum ada order.\n";
+    while (p != Nil) {
         cout << p->info.nomorOrder << " | " << p->info.idPelanggan << " | "
              << p->info.waktuPesan << " | " << p->info.statusPesanan << "\n";
         p = p->next;
@@ -25,8 +25,8 @@ void showAllOrder(ListOrder lo) {
 // I.S.: LM siap. F.S.: Semua menu ditampilkan.
 void showAllMenu(ListMenu lm) {
     adrMenu c = lm.first;
-    if (c == NULL) cout << "Belum ada menu.\n";
-    while (c != NULL) {
+    if (c == Nil) cout << "Belum ada menu.\n";
+    while (c != Nil) {
         cout << c->info.idMenu << " | " << c->info.namaMenu << " | "
              << c->info.kategori << " | Rp " << c->info.hargaSatuan << "\n";
         c = c->next;
@@ -36,10 +36,10 @@ void showAllMenu(ListMenu lm) {
 // I.S.: LO dan LR siap. F.S.: Setiap order dan itemnya ditampilkan.
 void showAllOrderWithMenu(ListOrder lo, ListRelasi lr) {
     adrOrder p = lo.first;
-    while (p != NULL) {
+    while (p != Nil) {
         cout << "Order " << p->info.nomorOrder << " | " << p->info.idPelanggan << "\n";
         adrRelasi r = lr.first;
-        while (r != NULL) {
+        while (r != Nil) {
             if (r->parent == p) {
                 cout << "  " << r->child->info.namaMenu << " | " << r->info.jumlahPorsi
                      << " porsi @ Rp " << r->info.hargaSaatPesan
@@ -50,16 +50,16 @@ void showAllOrderWithMenu(ListOrder lo, ListRelasi lr) {
         cout << "  Total Rp " << calculateTotalBayarOrder(lr, p->info.nomorOrder) << "\n";
         p = p->next;
     }
-    if (lo.first == NULL) cout << "Belum ada order.\n";
+    if (lo.first == Nil) cout << "Belum ada order.\n";
 }
 
 // I.S.: LM dan LR siap. F.S.: Setiap menu dan order terkait ditampilkan.
 void showAllMenuWithOrder(ListMenu lm, ListRelasi lr) {
     adrMenu c = lm.first;
-    while (c != NULL) {
+    while (c != Nil) {
         cout << c->info.namaMenu << "\n";
         adrRelasi r = lr.first;
-        while (r != NULL) {
+        while (r != Nil) {
             if (r->child == c) {
                 cout << "  Order " << r->parent->info.nomorOrder
                      << " | " << r->info.jumlahPorsi << " porsi\n";
@@ -68,14 +68,14 @@ void showAllMenuWithOrder(ListMenu lm, ListRelasi lr) {
         }
         c = c->next;
     }
-    if (lm.first == NULL) cout << "Belum ada menu.\n";
+    if (lm.first == Nil) cout << "Belum ada menu.\n";
 }
 
 // I.S.: LR dan nomor order tersedia. F.S.: Jumlah jenis menu dikembalikan.
 int countMenuByOrder(ListRelasi lr, int nomor) {
     int jumlah = 0;
     adrRelasi r = lr.first;
-    while (r != NULL) {
+    while (r != Nil) {
         if (r->parent->info.nomorOrder == nomor) jumlah++;
         r = r->next;
     }
@@ -87,7 +87,7 @@ int countOrderByMenu(ListRelasi lr, string id) {
     int jumlah = 0;
     string target = toLowerString(id);
     adrRelasi r = lr.first;
-    while (r != NULL) {
+    while (r != Nil) {
         if (toLowerString(r->child->info.idMenu) == target) jumlah++;
         r = r->next;
     }
@@ -98,7 +98,7 @@ int countOrderByMenu(ListRelasi lr, string id) {
 long long calculateTotalBayarOrder(ListRelasi lr, int nomor) {
     long long total = 0;
     adrRelasi r = lr.first;
-    while (r != NULL) {
+    while (r != Nil) {
         if (r->parent->info.nomorOrder == nomor)
             total += 1LL * r->info.jumlahPorsi * r->info.hargaSaatPesan;
         r = r->next;
